@@ -5,6 +5,9 @@ display and the minimum and maximum on an 8-digit MAX7219 display, and has its o
 
 ## Hardware
 
+![eSensor32 wiring](docs/schematic.png)
+
+
 - ESP32 (4 MB flash, "ESP32 Dev Module")
 - DS18B20 (Dallas, one-wire) or AM2302 (DHT22) on GPIO 5, detected at startup
 - TM1637 4-digit display: CLK GPIO 18, DIO GPIO 19
@@ -39,3 +42,4 @@ display and the minimum and maximum on an 8-digit MAX7219 display, and has its o
 | `Notify.h` | Pushover notifications |
 | `FsBackup.h` | Export and import of the LittleFS files |
 | `secrets.example.h` | Template for `secrets.h` |
+| `docs/schematic.svg`, `docs/schematic.png` | Wiring diagram (the SVG is the source of the PNG) |

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .box{fill:#ffffff;stroke:#14211b;stroke-width:2}
+      .esp{fill:#0d3a2e;stroke:#0d3a2e;stroke-width:2}
+      .t{fill:#14211b;font-size:15px}
+      .h{fill:#14211b;font-size:18px;font-weight:700}
+      .hw{fill:#ffffff;font-size:22px;font-weight:700}
+      .s{fill:#5a6a61;font-size:13px}
+      .sw{fill:#b9cfc3;font-size:13px}
+      .tw{fill:#eaf3ee;font-size:13px}
+      .pin{fill:#14211b;font-size:14px;font-weight:600}
+      .pinw{fill:#ffffff;font-size:14px;font-weight:600}
+      .w{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .p{fill:none;stroke:#14211b;stroke-width:2;stroke-linecap:round}
+      .dot{fill:#14211b}
+      .led{fill:#120606}
+      .seg{fill:#ff3a22;font-family:Consolas, Menlo, monospace;font-weight:700}
+      .pl{fill:#c0392b;font-size:13px;font-weight:700}
+    </style>
+    <!-- power symbols: supply (bar + label) and ground -->
+    <g id="v5"><path class="p" d="M0 0V-22M-12 -22H12"/><text class="pl" x="0" y="-28" text-anchor="middle">5V</text></g>
+    <g id="v3"><path class="p" d="M0 0V-22M-12 -22H12"/><text class="pl" x="0" y="-28" text-anchor="middle">3V3</text></g>
+    <g id="gnd"><path class="p" d="M0 0V18M-12 18H12M-7 23H7M-3 28H3"/></g>
+  </defs>
+
+  <rect width="1200" height="880" fill="#ffffff"/>
+  <text class="h" x="40" y="44" font-size="24">eSensor32 wiring</text>
+  <text class="s" x="40" y="68">Pins as defined in eSensor32Claude.ino. The ESP32 board is powered over USB; its 5V (VIN) pin feeds the displays.</text>
+
+  <!-- ================= ESP32 ================= -->
+  <rect class="esp" x="470" y="150" width="240" height="570" rx="10"/>
+  <use href="#v3" x="530" y="150"/><text class="pinw" x="530" y="172" text-anchor="middle" font-size="12">3V3</text>
+  <use href="#v5" x="650" y="150"/><text class="pinw" x="650" y="172" text-anchor="middle" font-size="12">VIN</text>
+  <text class="hw" x="590" y="212" text-anchor="middle">ESP32</text>
+  <text class="sw" x="590" y="232" text-anchor="middle">DevKit, "ESP32 Dev Module"</text>
+  <text class="sw" x="590" y="266" text-anchor="middle">on the board:</text>
+  <text class="tw" x="590" y="286" text-anchor="middle">GPIO 2: LED, blinks on web requests</text>
+  <text class="tw" x="590" y="304" text-anchor="middle">GPIO 0: BOOT button</text>
+  <text class="sw" x="590" y="321" text-anchor="middle" font-size="12">(press: reset minimum and maximum)</text>
+  <text class="pinw" x="482" y="455">GPIO 5</text>
+  <text class="pinw" x="698" y="375" text-anchor="end">GPIO 18</text>
+  <text class="pinw" x="698" y="415" text-anchor="end">GPIO 19</text>
+  <text class="pinw" x="698" y="585" text-anchor="end">GPIO 27</text>
+  <text class="pinw" x="698" y="625" text-anchor="end">GPIO 26</text>
+  <text class="pinw" x="698" y="665" text-anchor="end">GPIO 25</text>
+  <text class="pinw" x="590" y="710" text-anchor="middle" font-size="12">GND</text>
+  <use href="#gnd" x="590" y="720"/>
+
+  <!-- ================= sensor ================= -->
+  <rect class="box" x="40" y="380" width="210" height="150" rx="8"/>
+  <use href="#v3" x="210" y="380"/><text class="pin" x="210" y="398" text-anchor="middle" font-size="12">VCC</text>
+  <text class="h" x="145" y="424" text-anchor="middle">Temperature sensor</text>
+  <text class="t" x="145" y="446" text-anchor="middle">DS18B20 or AM2302</text>
+  <text class="pin" x="238" y="475" text-anchor="end">DATA</text>
+  <text class="s" x="145" y="500" text-anchor="middle">found automatically at startup</text>
+  <text class="pin" x="70" y="520" text-anchor="middle" font-size="12">GND</text>
+  <use href="#gnd" x="70" y="530"/>
+  <text class="s" x="145" y="590" text-anchor="middle">Most AM2302 modules already have</text>
+  <text class="s" x="145" y="606" text-anchor="middle">the pull-up resistor on board.</text>
+
+  <!-- data line GPIO 5 with pull-up to 3V3 -->
+  <path class="w" stroke="#1f9d62" d="M250 470H330V450H470"/>
+  <circle class="dot" cx="330" cy="450" r="4"/>
+  <path class="p" d="M330 450V412"/>
+  <rect x="322" y="360" width="16" height="52" fill="#ffffff" stroke="#14211b" stroke-width="2"/>
+  <path class="p" d="M330 360V340"/>
+  <use href="#v3" x="330" y="340"/>
+  <text class="t" x="348" y="372" font-size="13">pull-up</text>
+  <text class="s" x="348" y="389">4.7 kΩ DS18B20</text>
+  <text class="s" x="348" y="405">10 kΩ AM2302</text>
+
+  <!-- ================= TM1637 ================= -->
+  <rect class="box" x="880" y="240" width="250" height="190" rx="8"/>
+  <use href="#v5" x="1100" y="240"/><text class="pin" x="1100" y="258" text-anchor="middle" font-size="12">VCC</text>
+  <text class="h" x="990" y="272" text-anchor="middle">TM1637</text>
+  <text class="s" x="990" y="291" text-anchor="middle">4 digits: current temperature</text>
+  <text class="pin" x="892" y="375">CLK</text>
+  <text class="pin" x="892" y="415">DIO</text>
+  <rect class="led" x="945" y="340" width="160" height="58" rx="4"/>
+  <text class="seg" x="1025" y="383" text-anchor="middle" font-size="36">20.3°</text>
+  <text class="pin" x="1100" y="424" text-anchor="middle" font-size="12">GND</text>
+  <use href="#gnd" x="1100" y="430"/>
+  <path class="w" stroke="#1a6fd6" d="M710 370H880"/>
+  <path class="w" stroke="#e59a00" d="M710 410H880"/>
+
+  <!-- ================= MAX7219 ================= -->
+  <rect class="box" x="880" y="500" width="250" height="210" rx="8"/>
+  <use href="#v5" x="1040" y="500"/><text class="pin" x="1040" y="518" text-anchor="middle" font-size="12">VCC</text>
+  <text class="h" x="960" y="540" text-anchor="middle">MAX7219</text>
+  <text class="s" x="1005" y="561" text-anchor="middle">8 digits: minimum | maximum</text>
+  <text class="pin" x="892" y="585">DIN</text>
+  <text class="pin" x="892" y="625">CS</text>
+  <text class="pin" x="892" y="665">CLK</text>
+  <rect class="led" x="960" y="606" width="150" height="46" rx="4"/>
+  <text class="seg" x="1035" y="640" text-anchor="middle" font-size="25">20.0 28.8</text>
+  <text class="pin" x="1100" y="704" text-anchor="middle" font-size="12">GND</text>
+  <use href="#gnd" x="1100" y="710"/>
+  <path class="w" stroke="#8e44ad" d="M710 580H880"/>
+  <path class="w" stroke="#c0392b" d="M710 620H880"/>
+  <path class="w" stroke="#2c7a7b" d="M710 660H880"/>
+
+  <!-- ================= connection list ================= -->
+  <g transform="translate(40 790)">
+    <text class="h" x="0" y="0" font-size="15">Connections</text>
+    <text class="t" x="0" y="24" font-size="13">Sensor DATA → GPIO 5   ·   TM1637 CLK → GPIO 18, DIO → GPIO 19   ·   MAX7219 DIN → GPIO 27, CS (LOAD) → GPIO 26, CLK → GPIO 25</text>
+    <text class="t" x="0" y="44" font-size="13">Display VCC → 5V (VIN)   ·   Sensor VCC → 3V3   ·   All GND together</text>
+    <text class="s" x="0" y="66">A bar with a label is that supply, the three lines are ground.</text>
+  </g>
+</svg>
