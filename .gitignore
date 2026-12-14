@@ -1,0 +1,18 @@
+# Your own passwords, keys and server addresses
+secrets.h
+password.txt
+
+# Visual Studio / Visual Micro
+.vs/
+__vm/
+obj/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+
+# Build output and tools
+*.bin
+*.zip
+*.exe
+build/
